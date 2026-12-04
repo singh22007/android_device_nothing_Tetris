@@ -63,6 +63,8 @@ lib_fixups: lib_fixups_user_type = {
         'libtflite_mtk',
         'vendor.mediatek.hardware.apuware.utils@2.0',
         'vendor.mediatek.hardware.bluetooth.audio-V1-ndk',
+        'vendor.mediatek.hardware.lbs@1.0',
+        'vendor.mediatek.hardware.netdagent@1.0',
         'vendor.mediatek.hardware.videotelephony@1.0'
     ): lib_fixup_vendor_suffix,
 }
@@ -101,6 +103,7 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'A2dpsuspendonly', b'A2dpSuspended\x00\x00')
         .binary_regex_replace(b'BTAudiosuspend', b'A2dpSuspended\x00'),
     'vendor/lib64/hw/hwcomposer.mtk_common.so': blob_fixup()
+        .binary_regex_replace(rb'\[Dim Layer for UDFPS\]', b'NTFingerprintDimLayer')
         .add_needed('libprocessgroup_shim.so')
         .replace_needed('vendor.mediatek.hardware.pq_aidl-V4-ndk.so', 'vendor.mediatek.hardware.pq_aidl-V7-ndk.so'),
     'vendor/bin/mnld': blob_fixup()

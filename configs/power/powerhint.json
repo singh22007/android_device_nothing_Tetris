@@ -80,6 +80,30 @@
       "ResetOnInit": true
     },
     {
+      "Name": "GpuPwrLevel",
+      "Path": "/proc/gpufreqv2/fix_target_opp_index",
+      "Values": [
+        "-1"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 0,
+      "Comments": [
+        "Release the previous GPU constraint at startup; let DVFS select the operating frequency."
+      ]
+    },
+    {
+      "Name": "GpuMinFreq",
+      "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
+      "Values": [
+        "-1"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true,
+      "Comments": [
+        "Release the previous GPU constraint at startup; let DVFS select the operating frequency."
+      ]
+    },
+    {
       "Name": "GpuUiMinFreq",
       "Path": "/proc/gpufreqv2/limit_table",
       "Values": [
@@ -401,6 +425,32 @@
       "Node": "DoubleTapToWakeEnable",
       "Duration": 0,
       "Value": "1"
+    }
+  ],
+  "AdpfConfig": [
+    {
+      "Name": "ADPF_DEFAULT",
+      "PID_On": true,
+      "PID_Po": 4.0,
+      "PID_Pu": 2.0,
+      "PID_I": 0.001,
+      "PID_I_Init": 0,
+      "PID_I_High": 512,
+      "PID_I_Low": -128,
+      "PID_Do": 250.0,
+      "PID_Du": 0.0,
+      "SamplingWindow_P": 1,
+      "SamplingWindow_I": 0,
+      "SamplingWindow_D": 1,
+      "UclampMin_On": true,
+      "UclampMin_Init": 128,
+      "UclampMin_LoadUp": 256,
+      "UclampMin_LoadReset": 128,
+      "UclampMin_High": 768,
+      "UclampMin_Low": 0,
+      "ReportingRateLimitNs": 8333333,
+      "TargetTimeFactor": 1.0,
+      "StaleTimeFactor": 6.0
     }
   ]
 }
